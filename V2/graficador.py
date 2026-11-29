@@ -27,11 +27,11 @@ class GraficadorEnlaces:
         if escala_log:
             ax.set_yscale("log")
         ax.set_ylabel(ylabel, fontsize=8)
-        ax.tick_params(axis="both", labelsize=7)  # Achica números de X e Y
-        ax.margins(x=0)                           # Sin espacios vacíos a los lados
+        ax.tick_params(axis="both", labelsize=7)  
+        ax.margins(x=0)
         ax.grid(True, linestyle=":", alpha=0.5)
         ax.legend(loc="lower left", fontsize=7)
-        canvas.figure.tight_layout(pad=0.3)       # Reduce bordes externos para agrandar el cuadro
+        canvas.figure.tight_layout(pad=0.3)     
         canvas.draw()
 
     def graficar(self, df, enlace, umbral_potencia, umbral_snr, umbral_ber,pot_valida,snr_valida,ber_valida):
