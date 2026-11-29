@@ -57,7 +57,7 @@ class GraficadorEnlaces:
         self.canvas_ber.setVisible(True)
         x = datos["timestamp"]
 
-        # grafica de potenia
+        # grafica de potenica
         self.ax_pot.clear()
         self.ax_pot.plot(
             x,
@@ -91,7 +91,7 @@ class GraficadorEnlaces:
             )
         self._estilizar_eje(self.ax_snr, self.canvas_snr, "dB")
 
-        # grafica de snr
+        # grafica de ber
         self.ax_ber.clear()
         self.ax_ber.plot(x, datos["ber"], color="#9333ea", linewidth=1.3, label="BER")
         if validos[4]:
