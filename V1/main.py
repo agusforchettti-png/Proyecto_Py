@@ -2,7 +2,7 @@ import csv
 import os
 import sys
 from PySide6.QtWidgets import QApplication, QFileDialog, QMainWindow
-from FrontEndPrograma import Ui_MainWindow  # Cambiá por el nombre de tu archivo generado
+from FrontEndPrograma import Ui_MainWindow  
    
 class VentanaPrincipal(QMainWindow):
     def __init__(self):
@@ -23,23 +23,15 @@ class VentanaPrincipal(QMainWindow):
             "",
             "Archivos CSV (*.csv);;Todos los archivos (*)"
         )
-
-        # Si el usuario cancela, ruta viene vacío
         if not ruta:
             return
-
         self.ruta_csv = ruta
         nombre_archivo = os.path.basename(ruta)
-
-        # Mostrar el nombre en tu barra de estado (statusbar)
         self.ui.statusbar.showMessage(f"Archivo cargado: {nombre_archivo}")
-
-        # (Opcional) Si tenés un QLabel o QLineEdit para mostrar el nombre del archivo:
-        # self.ui.label_archivo.setText(nombre_archivo)
 
         # Leer el contenido del CSV
         with open(ruta, mode="r", encoding="utf-8") as archivo:
-            lector = csv.DictReader(archivo)  # o csv.reader(archivo)
+            lector = csv.DictReader(archivo) 
             filas = list(lector)
             print(f"Se leyeron {len(filas)} filas de {nombre_archivo}")
 
