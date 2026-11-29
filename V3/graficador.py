@@ -31,25 +31,25 @@ class GraficadorEnlaces:
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%d - %H:%M"))
         ax.xaxis.set_major_locator(
             mdates.HourLocator(interval=12)
-        )  # Una marca cada 12 hs para que no se encimen
+        )  
         if escala_log:
             ax.set_yscale("log")
         ax.set_ylabel(ylabel, fontsize=8)
-        ax.tick_params(axis="both", labelsize=7)  # Achica números de X e Y
+        ax.tick_params(axis="both", labelsize=7)
         ax.tick_params(axis="y", which="both", labelsize=labelsize_y)
-        ax.margins(x=0)  # Sin espacios vacíos a los lados
+        ax.margins(x=0)
         ax.grid(True, linestyle=":", alpha=0.5)
         ax.legend(loc="lower left", fontsize=7)
         canvas.figure.tight_layout(
             pad=0.3
-        )  # Reduce bordes externos para agrandar el cuadro
+        ) 
         canvas.draw()
 
     def graficar(self, df, enlace, umbrales, validos):
         """
         Define el aspecto de las tres graficas y sus umbrales
         """
-        datos = df[df["enlace"].astype(str) == str(enlace)]
+        datos = df[df["enlace"].astype(str) == str(enlace)] #aca toma el enlace que eligio el usuario
         if datos.empty:
             return
         self.canvas_pot.setVisible(True)
@@ -57,7 +57,7 @@ class GraficadorEnlaces:
         self.canvas_ber.setVisible(True)
         x = datos["timestamp"]
 
-        # 1. Gráfica de Potencia
+        # grafica de potenia
         self.ax_pot.clear()
         self.ax_pot.plot(
             x,
@@ -76,7 +76,7 @@ class GraficadorEnlaces:
             )
         self._estilizar_eje(self.ax_pot, self.canvas_pot, "dBm")
 
-        # 2. Gráfica de SNR
+        # grafica de snr
         self.ax_snr.clear()
         self.ax_snr.plot(
             x, datos["snr_db"], color="#3b82f6", linewidth=1.3, label="SNR"
@@ -91,7 +91,7 @@ class GraficadorEnlaces:
             )
         self._estilizar_eje(self.ax_snr, self.canvas_snr, "dB")
 
-        # 3. Gráfica de BER
+        # grafica de snr
         self.ax_ber.clear()
         self.ax_ber.plot(x, datos["ber"], color="#9333ea", linewidth=1.3, label="BER")
         if validos[4]:
