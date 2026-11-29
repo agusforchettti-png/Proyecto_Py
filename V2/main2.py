@@ -9,7 +9,7 @@ def analizar_csv(nombre_archivo, ruta_archivo, umbral_potencia, umbral_snr, umbr
     problemas = []     
     for enlace, grupo in df.groupby("enlace"):
         min_pot = grupo["potencia_dbm"].min()
-        min_snr = grupo["snr_db"].min()
+        min_snr = grupo["snr_db"].min() 
         max_ber = grupo["ber"].max()
 
         if pot_valida and min_pot < umbral_potencia:
