@@ -44,21 +44,21 @@ class GraficadorEnlaces:
 
         x = datos["timestamp"]
 
-        # 1. Gráfica de Potencia
+        # grafica de potenica
         self.ax_pot.clear()
         self.ax_pot.plot(x, datos["potencia_dbm"], color="#1e3a8a", linewidth=1.3, label="Potencia (RSSI)")
         if pot_valida:
             self.ax_pot.axhline(umbral_potencia, color="red", linestyle="--", linewidth=1, label="Umbral")
         self._estilizar_eje(self.ax_pot, self.canvas_pot, "dBm")
 
-        # 2. Gráfica de SNR
+        # grafica de snr
         self.ax_snr.clear()
         self.ax_snr.plot(x, datos["snr_db"], color="#3b82f6", linewidth=1.3, label="SNR")
         if snr_valida:
             self.ax_snr.axhline(umbral_snr, color="red", linestyle="--", linewidth=1, label="Umbral")
         self._estilizar_eje(self.ax_snr, self.canvas_snr, "dB")
 
-        # 3. Gráfica de BER
+        # grafica de ber
         self.ax_ber.clear()
         self.ax_ber.plot(x, datos["ber"], color="#9333ea", linewidth=1.3, label="BER")
         if ber_valida:
